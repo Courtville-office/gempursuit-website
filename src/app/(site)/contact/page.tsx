@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { ContactForm } from "@/components/ContactForm";
+import { SpeakPipeWidget } from "@/components/SpeakPipeWidget";
 import { fetchContact, fetchSiteSettings } from "@/sanity/queries";
 
 export const revalidate = 600;
@@ -31,8 +32,21 @@ export default async function ContactPage() {
       <p className="mt-4 max-w-2xl text-cream/80">{intro}</p>
 
       <div className="mt-10">
-        <ContactForm />
+        <SpeakPipeWidget />
       </div>
+
+      <section
+        aria-labelledby="written-message-heading"
+        className="mt-12 border-t border-gold/20 pt-10"
+      >
+        <h2
+          id="written-message-heading"
+          className="mb-6 font-display text-3xl text-gold"
+        >
+          Send a written message
+        </h2>
+        <ContactForm />
+      </section>
 
       <p className="mt-8 text-sm text-cream/60">
         {directEmailIntro}{" "}
